@@ -49,24 +49,20 @@
                     <option value="specific">Use Specific Preset...</option>
                 </select>
 
-                <!-- 1. Specific Profile List (Shown ONLY if 'specific') -->
+                <!-- Specific Profile List (Shown ONLY if 'specific') -->
                 <select id="kazuma_profile" class="text_pole" style="width:100%; display:none;"></select>
 
-                <!-- 2. NEW: Prompt Builder (Shown ONLY if 'current') -->
+                <!-- Prompt Builder (Shown ONLY if 'current') -->
                 <div id="kazuma_prompt_builder" style="display:none; background:rgba(0,0,0,0.2); padding:10px; border-radius:5px; margin-top:5px; border-left: 2px solid var(--smart-text-color);">
                     <div class="kazuma-sub-label" style="margin-top:0;">Model Style (Format)</div>
-                    <select id="kazuma_prompt_style" class="text_pole" style="width:100%; margin-bottom:8px;">
-                        <option value="standard">Standard (Descriptive)</option>
-                        <option value="illustrious">Illustrious / Pony (Booru Tags)</option>
-                        <option value="sdxl">SDXL / Realistic (Natural Prose)</option>
-                    </select>
+                    <select id="kazuma_prompt_style" class="text_pole" style="width:100%; margin-bottom:8px;"></select>
 
                     <div class="kazuma-sub-label" style="margin-top:0;">Camera Perspective</div>
-                    <select id="kazuma_prompt_persp" class="text_pole" style="width:100%; margin-bottom:8px;">
-                        <option value="scene">Cinematic Scene (Environmental)</option>
-                        <option value="pov">First Person (POV)</option>
-                        <option value="character">Character Focus (Portrait)</option>
-                    </select>
+                    <select id="kazuma_prompt_persp" class="text_pole" style="width:100%; margin-bottom:8px;"></select>
+
+                    <button id="kazuma_edit_prompts_btn" class="menu_button" style="width:100%; margin-bottom:8px;">
+                        <i class="fa-solid fa-pen"></i> Edit Styles / Perspectives
+                    </button>
 
                     <div class="kazuma-sub-label" style="margin-top:0;">Extra Instructions</div>
                     <input type="text" id="kazuma_prompt_extra" class="text_pole" style="width:100%" placeholder="e.g. moody lighting, dark atmosphere...">
@@ -99,8 +95,18 @@
                     <select id="kazuma_model_list" class="text_pole" style="width:100%"></select>
 
                     <div class="kazuma-row" style="margin-top:10px;">
+                        <span>VAE</span>
+                        <select id="kazuma_vae_list" class="text_pole" style="width: 60%"></select>
+                    </div>
+
+                    <div class="kazuma-row" style="margin-top:10px;">
                         <span>Sampler</span>
                         <select id="kazuma_sampler_list" class="text_pole" style="width: 60%"></select>
+                    </div>
+
+                    <div class="kazuma-row" style="margin-top:10px;">
+                        <span>Scheduler</span>
+                        <select id="kazuma_scheduler_list" class="text_pole" style="width: 60%"></select>
                     </div>
 
                     <hr style="opacity:0.2; margin: 10px 0;">
@@ -113,7 +119,7 @@
                     </div>
 
                     <div class="kazuma-slider-row">
-                        <span>CFG</span>
+                        <span>CFG (Scale)</span>
                         <input type="range" id="kazuma_cfg" min="1" max="30" step="0.5" />
                         <input type="number" id="kazuma_cfg_val" class="text_pole" style="width:50px">
                     </div>
@@ -155,6 +161,10 @@
                             <span>Wt: <span id="kazuma_lora_wt_display">1.0</span></span>
                             <input type="range" id="kazuma_lora_wt" min="-2" max="2" step="0.1">
                         </div>
+                        <div class="kazuma-row" style="margin-top:5px; font-size:11px;">
+                            <label><input type="checkbox" id="kazuma_lora_auto_1"> Auto-detect</label>
+                            <input type="text" id="kazuma_lora_kw_1" class="text_pole" style="flex:1; margin-left:5px;" placeholder="keywords (comma separated)">
+                        </div>
                     </div>
                     <!-- Slot 2 -->
                      <div class="kazuma-lora-box">
@@ -163,6 +173,10 @@
                         <div class="kazuma-slider-row" style="margin-top:5px;">
                             <span>Wt: <span id="kazuma_lora_wt_display_2">1.0</span></span>
                             <input type="range" id="kazuma_lora_wt_2" min="-2" max="2" step="0.1">
+                        </div>
+                        <div class="kazuma-row" style="margin-top:5px; font-size:11px;">
+                            <label><input type="checkbox" id="kazuma_lora_auto_2"> Auto-detect</label>
+                            <input type="text" id="kazuma_lora_kw_2" class="text_pole" style="flex:1; margin-left:5px;" placeholder="keywords">
                         </div>
                     </div>
                     <!-- Slot 3 -->
@@ -173,6 +187,10 @@
                             <span>Wt: <span id="kazuma_lora_wt_display_3">1.0</span></span>
                             <input type="range" id="kazuma_lora_wt_3" min="-2" max="2" step="0.1">
                         </div>
+                        <div class="kazuma-row" style="margin-top:5px; font-size:11px;">
+                            <label><input type="checkbox" id="kazuma_lora_auto_3"> Auto-detect</label>
+                            <input type="text" id="kazuma_lora_kw_3" class="text_pole" style="flex:1; margin-left:5px;" placeholder="keywords">
+                        </div>
                     </div>
                     <!-- Slot 4 -->
                     <div class="kazuma-lora-box">
@@ -181,6 +199,10 @@
                         <div class="kazuma-slider-row" style="margin-top:5px;">
                             <span>Wt: <span id="kazuma_lora_wt_display_4">1.0</span></span>
                             <input type="range" id="kazuma_lora_wt_4" min="-2" max="2" step="0.1">
+                        </div>
+                        <div class="kazuma-row" style="margin-top:5px; font-size:11px;">
+                            <label><input type="checkbox" id="kazuma_lora_auto_4"> Auto-detect</label>
+                            <input type="text" id="kazuma_lora_kw_4" class="text_pole" style="flex:1; margin-left:5px;" placeholder="keywords">
                         </div>
                     </div>
                 </div>
